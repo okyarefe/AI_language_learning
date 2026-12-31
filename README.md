@@ -50,6 +50,9 @@ Settings come from environment variables, or from `.env` outside Docker.
 | Variable            | Used by        | Description                                           |
 | ------------------- | -------------- | ----------------------------------------------------- |
 | `DATABASE_URL`      | API, Alembic   | Required. Starts with `postgresql+psycopg://`         |
+| `STORY_PROVIDER`    | Generation     | AI provider. Default: `openai`                        |
+| `STORY_MODEL`       | Generation     | AI model. Default: `gpt-6-luna`                       |
+| `OPENAI_API_KEY`    | Generation     | Required to generate stories                          |
 | `POSTGRES_USER`     | Docker Compose | Local database user                                   |
 | `POSTGRES_PASSWORD` | Docker Compose | Local database password; use only URL-safe characters |
 | `POSTGRES_DB`       | Docker Compose | Local database name                                   |

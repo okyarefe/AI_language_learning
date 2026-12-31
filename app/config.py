@@ -1,6 +1,7 @@
 from functools import lru_cache
+from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,6 +12,12 @@ class Settings(BaseSettings):
 
     # Contains the password, so keep it out of repr() and logs.
     database_url: str = Field(repr=False)
+
+    # Which AI writes the stories. To add a provider, add its name here.
+    story_provider: Literal["openai"] = "openai"
+    story_model: str = "gpt-6-luna"
+    # Optional, so the API also starts without it. Only story generation needs it.
+    openai_api_key: SecretStr | None = None
 
 
 @lru_cache
