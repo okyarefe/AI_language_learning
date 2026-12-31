@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/okyarefe/AI_language_learning/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/okyarefe/AI_language_learning/actions/workflows/ci.yml)
 
-Python API for TwoTales, an Android app that generates short bilingual stories
-for language learners.
+Python API that generates short bilingual stories and quizzes for language
+learners. Any client can use it.
 
 ## Start
 

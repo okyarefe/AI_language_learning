@@ -23,4 +23,7 @@ def test_health_is_unavailable_when_database_is_down(use_database: UseDatabase) 
     response = client.get("/health")
 
     assert response.status_code == 503
-    assert response.json() == {"status": "unavailable"}
+    assert response.json() == {
+        "code": "SERVICE_UNAVAILABLE",
+        "message": "The service is temporarily unavailable.",
+    }
