@@ -1,7 +1,7 @@
 from enum import StrEnum
 from typing import Annotated, Self
 
-from pydantic import BaseModel, Field, StringConstraints, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 
 class Language(StrEnum):
@@ -66,16 +66,22 @@ class StoryRequest(BaseModel):
 NonEmptyText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
 
-class SentencePair(BaseModel):
+class AiModel(BaseModel):
+    """Base for the AI's answer. OpenAI requires that extra fields are forbidden."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class SentencePair(AiModel):
     text: NonEmptyText
     translation: NonEmptyText
 
 
-class Paragraph(BaseModel):
+class Paragraph(AiModel):
     sentences: list[SentencePair] = Field(min_length=1)
 
 
-class QuestionOutput(BaseModel):
+class QuestionOutput(AiModel):
     question: NonEmptyText
     correct_answer: NonEmptyText
     wrong_answers: list[NonEmptyText] = Field(min_length=3, max_length=3)
@@ -88,7 +94,7 @@ class QuestionOutput(BaseModel):
         return self
 
 
-class StoryOutput(BaseModel):
+class StoryOutput(AiModel):
     title: NonEmptyText
     title_translation: NonEmptyText
     paragraphs: list[Paragraph]
