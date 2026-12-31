@@ -43,6 +43,16 @@ Migrations (the database from Docker Compose must be running):
     uv run alembic upgrade head
     uv run alembic revision --autogenerate -m "describe the change"
 
+## Generate a story
+
+Put your `OPENAI_API_KEY` in `.env`, then run this in Git Bash:
+
+    uv run python -m app.generation --new fi --known en --level A1 --topic PastTense \
+        --title "A day in Oulu" --description "Two friends visit the market."
+
+This calls OpenAI and costs a little money. Add `--length medium` or `--length long`
+for a longer story, or use `--help` to see every option.
+
 ## Configuration
 
 Settings come from environment variables, or from `.env` outside Docker.

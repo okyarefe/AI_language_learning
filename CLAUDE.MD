@@ -24,8 +24,8 @@ Work is tracked in GitHub issues (`gh issue list`). One issue at a time.
 7. Open a pull request with `Closes #<number>`. Go through each "Done when" item
    and say how it was verified. Never merge it yourself.
 
-Order: #1 to #10 first (full flow with a FAKE generator, no LLM cost), then
-#11 to #17. If an issue conflicts with this file, ask me.
+Order: #1 to #3, then the core: #11, #28, #12. Then #4 to #10 and #13 to #17.
+If an issue conflicts with this file, ask me.
 
 ## Stack
 
@@ -50,6 +50,7 @@ Issue #1 creates the project; keep this list correct when something changes.
     uv run ruff format --check .
     uv run mypy .
     uv run pytest
+    uv run python -m app.generation --help   # generate one story; calls the real AI
 
 ## Structure (target)
 
