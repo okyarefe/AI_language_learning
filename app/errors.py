@@ -18,7 +18,6 @@ class ErrorCode(StrEnum):
     UNSAFE_TOPIC = "UNSAFE_TOPIC"
     RATE_LIMITED = "RATE_LIMITED"
     INTERNAL_ERROR = "INTERNAL_ERROR"
-    NOT_IMPLEMENTED = "NOT_IMPLEMENTED"
     SERVICE_UNAVAILABLE = "SERVICE_UNAVAILABLE"
 
 
@@ -32,7 +31,6 @@ ERRORS: dict[ErrorCode, tuple[int, str]] = {
     ErrorCode.UNSAFE_TOPIC: (422, "This topic is not allowed."),
     ErrorCode.RATE_LIMITED: (429, "Too many requests. Try again later."),
     ErrorCode.INTERNAL_ERROR: (500, "Something went wrong."),
-    ErrorCode.NOT_IMPLEMENTED: (501, "This endpoint is not available yet."),
     ErrorCode.SERVICE_UNAVAILABLE: (503, "The service is temporarily unavailable."),
 }
 
