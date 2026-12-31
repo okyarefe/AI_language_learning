@@ -1,5 +1,5 @@
 import json
-from itertools import product
+from itertools import permutations, product
 
 import pytest
 
@@ -9,6 +9,7 @@ from app.generation.schemas import GrammarTopic, Language, Level, StoryLength, S
 
 def make_request(
     new_language: Language = Language.FINNISH,
+    known_language: Language = Language.ENGLISH,
     level: Level = Level.A1,
     length: StoryLength = StoryLength.SHORT,
     grammar_topic: GrammarTopic = GrammarTopic.PAST_TENSE,
@@ -16,7 +17,7 @@ def make_request(
 ) -> StoryRequest:
     return StoryRequest(
         new_language=new_language,
-        known_language=Language.ENGLISH,
+        known_language=known_language,
         level=level,
         length=length,
         grammar_topic=grammar_topic,
@@ -44,8 +45,8 @@ def test_length_is_the_same_for_every_level(length: str, sentences: int, level: 
 
 def test_every_choice_has_a_prompt() -> None:
     # Fails with a KeyError if a new language, level or topic has no text in prompt.py.
-    for language, level, topic in product(Language, Level, GrammarTopic):
-        assert build_instructions(make_request(language, level, grammar_topic=topic))
+    for (new, known), level, topic in product(permutations(Language, 2), Level, GrammarTopic):
+        assert build_instructions(make_request(new, known, level, grammar_topic=topic))
 
 
 def test_user_text_stays_out_of_the_instructions() -> None:

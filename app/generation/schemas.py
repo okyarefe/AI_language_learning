@@ -1,6 +1,7 @@
 from enum import StrEnum
+from typing import Annotated, Self
 
-from pydantic import BaseModel
+from pydantic import BaseModel, StringConstraints, model_validator
 
 
 class Language(StrEnum):
@@ -46,8 +47,17 @@ class StoryRequest(BaseModel):
     level: Level
     length: StoryLength
     grammar_topic: GrammarTopic
-    title: str
-    description: str
+    # Spaces at the start and end are removed before the length is checked.
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=60)]
+    description: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=10, max_length=500)
+    ]
+
+    @model_validator(mode="after")
+    def languages_must_differ(self) -> Self:
+        if self.new_language == self.known_language:
+            raise ValueError("The two languages must be different")
+        return self
 
 
 # The classes below are the shape the AI must answer in.
