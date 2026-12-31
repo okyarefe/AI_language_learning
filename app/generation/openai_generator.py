@@ -1,9 +1,10 @@
 import logging
 import time
+from typing import override
 
 from openai import OpenAI
 
-from app.generation.generator import MAX_ATTEMPTS, AiAnswer
+from app.generation.generator import MAX_ATTEMPTS, AiAnswer, StoryGenerator
 from app.generation.prompt import build_input, build_instructions
 from app.generation.schemas import StoryOutput, StoryRequest
 
@@ -22,7 +23,7 @@ MILLION = 1_000_000
 MAX_INPUT_TOKENS = 2_000
 
 
-class OpenAIStoryGenerator:
+class OpenAIStoryGenerator(StoryGenerator):
     """Asks OpenAI to write a story. The only file that knows about OpenAI."""
 
     def __init__(self, client: OpenAI, model: str, max_cost_usd: float) -> None:
@@ -36,6 +37,7 @@ class OpenAIStoryGenerator:
         money_for_output = money_per_attempt - self.cost(MAX_INPUT_TOKENS, 0)
         self.max_output_tokens = int(money_for_output * MILLION / self.output_price)
 
+    @override
     def generate(self, request: StoryRequest) -> AiAnswer:
         started = time.monotonic()
         response = self.client.responses.create(
