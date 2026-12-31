@@ -1,10 +1,11 @@
 # TwoTales backend
 
-Python API for TwoTales, an Android app that generates short bilingual stories
-for language learners. This repo is the BACKEND ONLY: no Android code or tickets.
+Python API for TwoTales, which generates short bilingual stories for language
+learners. Any client can use it. This repo is the BACKEND ONLY: no client code or
+tickets.
 
 The backend verifies the user, checks credits, generates a story + quiz with an
-LLM, and returns them. The phone keeps the permanent copy of every story.
+LLM, and returns them. Clients save the stories they want to keep.
 
 I know Python and TypeScript. Explain architectural choices in 1-2 sentences.
 
@@ -70,7 +71,7 @@ lives in services. Create folders only when an issue needs them.
 
 ## API contract
 
-The Android app depends on this. Do not change it without asking me.
+API clients depend on this. Do not change it without asking me.
 JSON fields are camelCase; Python code is snake_case (Pydantic aliases).
 
 | Endpoint                        | Result                                                     |
