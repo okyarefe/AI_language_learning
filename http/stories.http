@@ -1,0 +1,35 @@
+# For the VS Code extension "REST Client". Click "Send Request" above a request.
+# Start the API first: uv run fastapi dev
+
+@host = http://localhost:8000
+
+### Is the API running? (503 is normal when the database is off)
+GET {{host}}/health
+
+### Generate a story. Calls the real OpenAI and costs a little money.
+POST {{host}}/dev/stories/generate
+Content-Type: application/json
+
+{
+  "newLanguage": "fi",
+  "knownLanguage": "en",
+  "level": "A1",
+  "length": "short",
+  "grammarTopic": "PastTense",
+  "title": "A day in Oulu",
+  "description": "Two friends visit the market."
+}
+
+### Japanese is not supported: 400, and OpenAI is not called
+POST {{host}}/dev/stories/generate
+Content-Type: application/json
+
+{
+  "newLanguage": "ja",
+  "knownLanguage": "en",
+  "level": "A1",
+  "length": "short",
+  "grammarTopic": "PastTense",
+  "title": "A day in Oulu",
+  "description": "Two friends visit the market."
+}

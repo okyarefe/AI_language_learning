@@ -43,6 +43,19 @@ Migrations (the database from Docker Compose must be running):
     uv run alembic upgrade head
     uv run alembic revision --autogenerate -m "describe the change"
 
+## Generate a story
+
+Put your `OPENAI_API_KEY` in `.env`, then run this in Git Bash:
+
+    uv run python -m app.generation --new fi --known en --level A1 --topic PastTense \
+        --title "A day in Oulu" --description "Two friends visit the market."
+
+This calls OpenAI and costs a little money. Add `--length medium` or `--length long`
+for a longer story, or use `--help` to see every option.
+
+Or through the API: set `DEV_ROUTES=true` in `.env`, run `uv run fastapi dev`, and send
+a request from `http/stories.http` with the VS Code extension REST Client.
+
 ## Configuration
 
 Settings come from environment variables, or from `.env` outside Docker.
@@ -50,6 +63,11 @@ Settings come from environment variables, or from `.env` outside Docker.
 | Variable            | Used by        | Description                                           |
 | ------------------- | -------------- | ----------------------------------------------------- |
 | `DATABASE_URL`      | API, Alembic   | Required. Starts with `postgresql+psycopg://`         |
+| `STORY_PROVIDER`    | Generation     | AI provider. Default: `openai`                        |
+| `STORY_MODEL`       | Generation     | AI model. Default: `gpt-6-luna`                       |
+| `STORY_MAX_COST_USD`| Generation     | Most one story may cost. Default: `0.01`              |
+| `OPENAI_API_KEY`    | Generation     | Required to generate stories                          |
+| `DEV_ROUTES`        | API            | Turns on `/dev` routes, which have no login           |
 | `POSTGRES_USER`     | Docker Compose | Local database user                                   |
 | `POSTGRES_PASSWORD` | Docker Compose | Local database password; use only URL-safe characters |
 | `POSTGRES_DB`       | Docker Compose | Local database name                                   |

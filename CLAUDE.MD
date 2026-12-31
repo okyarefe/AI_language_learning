@@ -24,8 +24,8 @@ Work is tracked in GitHub issues (`gh issue list`). One issue at a time.
 7. Open a pull request with `Closes #<number>`. Go through each "Done when" item
    and say how it was verified. Never merge it yourself.
 
-Order: #1 to #10 first (full flow with a FAKE generator, no LLM cost), then
-#11 to #17. If an issue conflicts with this file, ask me.
+Order: #1 to #3, then the core: #11, #28, #12. Then #4 to #10 and #13 to #17.
+If an issue conflicts with this file, ask me.
 
 ## Stack
 
@@ -50,6 +50,7 @@ Issue #1 creates the project; keep this list correct when something changes.
     uv run ruff format --check .
     uv run mypy .
     uv run pytest
+    uv run python -m app.generation --help   # generate one story; calls the real AI
 
 ## Structure (target)
 
@@ -85,19 +86,22 @@ JSON fields are camelCase; Python code is snake_case (Pydantic aliases).
 
 Generate request (trim text before checking length):
 
-- `learningLanguage`, `translationLanguage`: `tr`, `fi`, `es`, `en`; must differ
-- `level`: `A1`, `A2`, `B1`, `B2`, `C1`, `C2`
+- `newLanguage` (being learned), `knownLanguage` (for the translation): `tr`, `fi`,
+  `es`, `en`; must differ
+- `level`: `A1`, `A2`, `B1`, `B2`, `C1`, `C2`; how hard the language is, not the length
+- `length`: `short`, `medium`, `long`; about 20, 30 or 40 sentences, each with a translation
 - `grammarTopic`: `PresentTense`, `PastTense`, `FutureTense`, `Adjectives`,
   `Adverbs`, `Prepositions`, `Pronouns`, `ModalVerbs`, `PassiveVoice`, `Conditionals`
 - `title`: 3-60 characters; `description`: 10-500 characters
 
-Story: `id`, `sourceTitle`, `targetTitle`, `level`, `sourceLanguage`,
-`targetLanguage`, `coverImageUrl`,
-`paragraphs[{ index, sentences[{ index, source, target }] }]`
+Story: `id`, `title`, `titleTranslation`, `level`, `newLanguage`, `knownLanguage`,
+`coverImageUrl`,
+`paragraphs[{ index, sentences[{ index, text, translation }] }]`
 
 Quiz: 5 of `{ index, question, options[4], correctOptionIndex }`
 
-- SOURCE = the language being learned. TARGET = the translation.
+- `text` and `title` are in the new language. `translation` and `titleTranslation`
+  are in the known language.
 - All indexes start at 0.
 
 Errors always look like `{ code, message }`:
@@ -133,8 +137,8 @@ shuffle answers -> save -> `DONE`.
   questions are based on the finished story:
 
       class SentencePair(BaseModel):
-          source: str
-          target: str
+          text: str
+          translation: str
 
       class Paragraph(BaseModel):
           sentences: list[SentencePair]
@@ -145,14 +149,14 @@ shuffle answers -> save -> `DONE`.
           wrong_answers: list[str]     # exactly 3
 
       class StoryOutput(BaseModel):
-          source_title: str
-          target_title: str
+          title: str
+          title_translation: str
           paragraphs: list[Paragraph]
           quiz: list[QuestionOutput]   # exactly 5
 
 - Our code, not the LLM, adds ids, indexes, level, languages and cover image. It
   also shuffles the options and sets `correctOptionIndex`.
-- Quiz questions and answers are in the SOURCE language.
+- Quiz questions and answers are in the new language.
 - Never split text on periods; sentence pairs come from the LLM as pairs.
 - Validate counts, empty text and duplicate answers in our code too.
 - Invalid output: retry once, then mark as `FAILED` and refund.
