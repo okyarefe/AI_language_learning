@@ -6,7 +6,6 @@ uv run python -m app.generation --new fi --known en --level A1 --topic PastTense
 
 import argparse
 import io
-import logging
 import sys
 
 from pydantic import ValidationError
@@ -21,10 +20,12 @@ from app.generation.generator import (
 )
 from app.generation.quiz import mix_answers
 from app.generation.schemas import GrammarTopic, Language, Level, StoryLength, StoryRequest
+from app.logs import show_logs
 
 
 def main() -> None:
     show_logs()
+    allow_all_letters()
     try:
         request = read_request(sys.argv[1:])
         generator = create_story_generator(get_settings())
@@ -83,10 +84,8 @@ def print_story(result: GeneratedStory) -> None:
     print(f"\nCost: ${result.cost_usd:.5f}")
 
 
-def show_logs() -> None:
-    logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
-    logging.getLogger("app").setLevel(logging.INFO)
-    # The Windows terminal cannot always print letters like ş or ğ without this.
+def allow_all_letters() -> None:
+    """The Windows terminal cannot always print letters like ş or ğ without this."""
     if isinstance(sys.stdout, io.TextIOWrapper):
         sys.stdout.reconfigure(encoding="utf-8")
 

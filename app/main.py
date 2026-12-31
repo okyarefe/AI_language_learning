@@ -8,10 +8,13 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.config import get_settings
 from app.db.session import SessionDep
 from app.errors import ApiError, ErrorCode, error_responses, register_error_handlers
+from app.logs import show_logs
 from app.schemas import ApiResponse
 from app.stories.dev_routes import router as dev_router
 
 logger = logging.getLogger(__name__)
+
+show_logs()
 
 # Fail at startup, not on the first request, when a required setting is missing.
 get_settings()
