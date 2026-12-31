@@ -3,6 +3,8 @@
 .env.*
 !.env.example
 *service-account*.json
+*service_account*.json
+*serviceAccount*.json
 *firebase-adminsdk*.json
 
 # Python
