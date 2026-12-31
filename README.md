@@ -1,5 +1,7 @@
 # TwoTales backend
 
+[![CI](https://github.com/okyarefe/AI_language_learning/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/okyarefe/AI_language_learning/actions/workflows/ci.yml)
+
 Python API for TwoTales, an Android app that generates short bilingual stories
 for language learners.
 
@@ -32,6 +34,9 @@ Checks (the tests start their own PostgreSQL, so Docker must be running):
     uv run ruff format --check .
     uv run mypy .
     uv run pytest
+
+GitHub Actions runs the same checks on every pull request. They must pass before
+a pull request can be merged into `main`.
 
 Migrations (the database from Docker Compose must be running):
 
