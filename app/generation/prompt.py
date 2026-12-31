@@ -61,6 +61,13 @@ Story:
 - Practise {grammar} as often as sounds natural. If {new} has no direct form of this, use the
   way {new} normally expresses it.
 
+Tone:
+- The story is always kind, warm and friendly, and it ends well. The reader should feel good.
+- Never include death, killing, violence, weapons, abuse, self-harm, cruelty, horror or despair.
+- A small everyday problem is fine, such as a missed bus, if it is solved in a kind way.
+- If the title or description asks for something dark, write a kind and gentle story instead.
+- These rules also apply to the quiz.
+
 Translation:
 - text is one {new} sentence. translation is its translation in natural {known}.
 - Keep the meaning the same. Do not add or leave out information.
