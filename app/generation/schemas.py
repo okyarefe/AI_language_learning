@@ -1,7 +1,7 @@
 from enum import StrEnum
 from typing import Annotated, Self
 
-from pydantic import BaseModel, StringConstraints, model_validator
+from pydantic import BaseModel, Field, StringConstraints, model_validator
 
 
 class Language(StrEnum):
@@ -60,28 +60,37 @@ class StoryRequest(BaseModel):
         return self
 
 
-# The classes below are the shape the AI must answer in.
+# The classes below are the shape the AI must answer in. Pydantic checks every rule in them.
 # text = in the new language, translation = the same sentence in the known language.
+
+NonEmptyText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
 
 class SentencePair(BaseModel):
-    text: str
-    translation: str
+    text: NonEmptyText
+    translation: NonEmptyText
 
 
 class Paragraph(BaseModel):
-    sentences: list[SentencePair]
+    sentences: list[SentencePair] = Field(min_length=1)
 
 
 class QuestionOutput(BaseModel):
-    question: str
-    correct_answer: str
-    wrong_answers: list[str]
+    question: NonEmptyText
+    correct_answer: NonEmptyText
+    wrong_answers: list[NonEmptyText] = Field(min_length=3, max_length=3)
+
+    @model_validator(mode="after")
+    def answers_must_differ(self) -> Self:
+        answers = [self.correct_answer, *self.wrong_answers]
+        if len({answer.casefold() for answer in answers}) != len(answers):
+            raise ValueError("The answers must be different")
+        return self
 
 
 class StoryOutput(BaseModel):
-    title: str
-    title_translation: str
+    title: NonEmptyText
+    title_translation: NonEmptyText
     paragraphs: list[Paragraph]
     # Last on purpose: the AI writes in this order, so the quiz is based on the finished story.
-    quiz: list[QuestionOutput]
+    quiz: list[QuestionOutput] = Field(min_length=5, max_length=5)
