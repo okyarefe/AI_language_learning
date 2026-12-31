@@ -19,6 +19,12 @@ class Level(StrEnum):
     C2 = "C2"
 
 
+class StoryLength(StrEnum):
+    SHORT = "short"
+    MEDIUM = "medium"
+    LONG = "long"
+
+
 class GrammarTopic(StrEnum):
     PRESENT_TENSE = "PresentTense"
     PAST_TENSE = "PastTense"
@@ -38,6 +44,7 @@ class StoryRequest(BaseModel):
     learning_language: Language
     translation_language: Language
     level: Level
+    length: StoryLength
     grammar_topic: GrammarTopic
     title: str
     description: str

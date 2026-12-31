@@ -4,12 +4,13 @@ from itertools import product
 import pytest
 
 from app.generation.prompt import build_input, build_instructions
-from app.generation.schemas import GrammarTopic, Language, Level, StoryRequest
+from app.generation.schemas import GrammarTopic, Language, Level, StoryLength, StoryRequest
 
 
 def make_request(
     learning_language: Language = Language.FINNISH,
     level: Level = Level.A1,
+    length: StoryLength = StoryLength.SHORT,
     grammar_topic: GrammarTopic = GrammarTopic.PAST_TENSE,
     title: str = "A day in Oulu",
 ) -> StoryRequest:
@@ -17,6 +18,7 @@ def make_request(
         learning_language=learning_language,
         translation_language=Language.ENGLISH,
         level=level,
+        length=length,
         grammar_topic=grammar_topic,
         title=title,
         description="Two friends visit the market.",
@@ -32,25 +34,18 @@ def test_instructions_contain_the_choices() -> None:
     assert "the past tense" in instructions
 
 
-@pytest.mark.parametrize(
-    ("level", "length"),
-    [
-        ("A1", "8 to 10 sentences"),
-        ("A2", "8 to 10 sentences"),
-        ("B1", "12 to 15 sentences"),
-        ("B2", "12 to 15 sentences"),
-        ("C1", "16 to 20 sentences"),
-        ("C2", "16 to 20 sentences"),
-    ],
-)
-def test_story_length_depends_on_the_level(level: str, length: str) -> None:
-    assert length in build_instructions(make_request(level=Level(level)))
+@pytest.mark.parametrize("level", Level)
+@pytest.mark.parametrize(("length", "sentences"), [("short", 20), ("medium", 30), ("long", 40)])
+def test_length_is_the_same_for_every_level(length: str, sentences: int, level: Level) -> None:
+    instructions = build_instructions(make_request(level=level, length=StoryLength(length)))
+
+    assert f"about {sentences} sentences" in instructions
 
 
 def test_every_choice_has_a_prompt() -> None:
     # Fails with a KeyError if a new language, level or topic has no text in prompt.py.
     for language, level, topic in product(Language, Level, GrammarTopic):
-        assert build_instructions(make_request(language, level, topic))
+        assert build_instructions(make_request(language, level, grammar_topic=topic))
 
 
 def test_user_text_stays_out_of_the_instructions() -> None:

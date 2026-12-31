@@ -86,7 +86,8 @@ JSON fields are camelCase; Python code is snake_case (Pydantic aliases).
 Generate request (trim text before checking length):
 
 - `learningLanguage`, `translationLanguage`: `tr`, `fi`, `es`, `en`; must differ
-- `level`: `A1`, `A2`, `B1`, `B2`, `C1`, `C2`
+- `level`: `A1`, `A2`, `B1`, `B2`, `C1`, `C2`; how hard the language is, not the length
+- `length`: `short`, `medium`, `long`; about 20, 30 or 40 sentences, each with a translation
 - `grammarTopic`: `PresentTense`, `PastTense`, `FutureTense`, `Adjectives`,
   `Adverbs`, `Prepositions`, `Pronouns`, `ModalVerbs`, `PassiveVoice`, `Conditionals`
 - `title`: 3-60 characters; `description`: 10-500 characters
