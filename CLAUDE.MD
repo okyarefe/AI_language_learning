@@ -85,20 +85,22 @@ JSON fields are camelCase; Python code is snake_case (Pydantic aliases).
 
 Generate request (trim text before checking length):
 
-- `learningLanguage`, `translationLanguage`: `tr`, `fi`, `es`, `en`; must differ
+- `newLanguage` (being learned), `knownLanguage` (for the translation): `tr`, `fi`,
+  `es`, `en`; must differ
 - `level`: `A1`, `A2`, `B1`, `B2`, `C1`, `C2`; how hard the language is, not the length
 - `length`: `short`, `medium`, `long`; about 20, 30 or 40 sentences, each with a translation
 - `grammarTopic`: `PresentTense`, `PastTense`, `FutureTense`, `Adjectives`,
   `Adverbs`, `Prepositions`, `Pronouns`, `ModalVerbs`, `PassiveVoice`, `Conditionals`
 - `title`: 3-60 characters; `description`: 10-500 characters
 
-Story: `id`, `sourceTitle`, `targetTitle`, `level`, `sourceLanguage`,
-`targetLanguage`, `coverImageUrl`,
-`paragraphs[{ index, sentences[{ index, source, target }] }]`
+Story: `id`, `title`, `titleTranslation`, `level`, `newLanguage`, `knownLanguage`,
+`coverImageUrl`,
+`paragraphs[{ index, sentences[{ index, text, translation }] }]`
 
 Quiz: 5 of `{ index, question, options[4], correctOptionIndex }`
 
-- SOURCE = the language being learned. TARGET = the translation.
+- `text` and `title` are in the new language. `translation` and `titleTranslation`
+  are in the known language.
 - All indexes start at 0.
 
 Errors always look like `{ code, message }`:
@@ -134,8 +136,8 @@ shuffle answers -> save -> `DONE`.
   questions are based on the finished story:
 
       class SentencePair(BaseModel):
-          source: str
-          target: str
+          text: str
+          translation: str
 
       class Paragraph(BaseModel):
           sentences: list[SentencePair]
@@ -146,14 +148,14 @@ shuffle answers -> save -> `DONE`.
           wrong_answers: list[str]     # exactly 3
 
       class StoryOutput(BaseModel):
-          source_title: str
-          target_title: str
+          title: str
+          title_translation: str
           paragraphs: list[Paragraph]
           quiz: list[QuestionOutput]   # exactly 5
 
 - Our code, not the LLM, adds ids, indexes, level, languages and cover image. It
   also shuffles the options and sets `correctOptionIndex`.
-- Quiz questions and answers are in the SOURCE language.
+- Quiz questions and answers are in the new language.
 - Never split text on periods; sentence pairs come from the LLM as pairs.
 - Validate counts, empty text and duplicate answers in our code too.
 - Invalid output: retry once, then mark as `FAILED` and refund.

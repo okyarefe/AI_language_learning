@@ -41,8 +41,8 @@ class GrammarTopic(StrEnum):
 class StoryRequest(BaseModel):
     """What we ask the AI to write."""
 
-    learning_language: Language
-    translation_language: Language
+    new_language: Language  # the one the user is learning
+    known_language: Language  # the one the user already knows
     level: Level
     length: StoryLength
     grammar_topic: GrammarTopic
@@ -51,12 +51,12 @@ class StoryRequest(BaseModel):
 
 
 # The classes below are the shape the AI must answer in.
-# source = the language being learned, target = the translation.
+# text = in the new language, translation = the same sentence in the known language.
 
 
 class SentencePair(BaseModel):
-    source: str
-    target: str
+    text: str
+    translation: str
 
 
 class Paragraph(BaseModel):
@@ -70,8 +70,8 @@ class QuestionOutput(BaseModel):
 
 
 class StoryOutput(BaseModel):
-    source_title: str
-    target_title: str
+    title: str
+    title_translation: str
     paragraphs: list[Paragraph]
     # Last on purpose: the AI writes in this order, so the quiz is based on the finished story.
     quiz: list[QuestionOutput]

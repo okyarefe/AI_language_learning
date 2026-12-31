@@ -8,15 +8,15 @@ from app.generation.schemas import GrammarTopic, Language, Level, StoryLength, S
 
 
 def make_request(
-    learning_language: Language = Language.FINNISH,
+    new_language: Language = Language.FINNISH,
     level: Level = Level.A1,
     length: StoryLength = StoryLength.SHORT,
     grammar_topic: GrammarTopic = GrammarTopic.PAST_TENSE,
     title: str = "A day in Oulu",
 ) -> StoryRequest:
     return StoryRequest(
-        learning_language=learning_language,
-        translation_language=Language.ENGLISH,
+        new_language=new_language,
+        known_language=Language.ENGLISH,
         level=level,
         length=length,
         grammar_topic=grammar_topic,
