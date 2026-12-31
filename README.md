@@ -1,0 +1,53 @@
+# TwoTales backend
+
+Python API for TwoTales, an Android app that generates short bilingual stories
+for language learners.
+
+## Start
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/). Then run:
+
+    docker compose up --build
+
+This starts PostgreSQL, applies the migrations and starts the API.
+
+- Health check: http://localhost:8000/health
+- API docs: http://localhost:8000/docs
+
+`/health` returns 200 when the database is reachable and 503 when it is not.
+
+Stop with `docker compose down`. Add `-v` to also delete the local database.
+
+## Develop
+
+You also need [uv](https://docs.astral.sh/uv/getting-started/installation/), which
+installs the right Python version for you.
+
+    uv sync
+    cp .env.example .env
+
+Checks (the tests start their own PostgreSQL, so Docker must be running):
+
+    uv run ruff check .
+    uv run ruff format --check .
+    uv run mypy .
+    uv run pytest
+
+Migrations (the database from Docker Compose must be running):
+
+    uv run alembic upgrade head
+    uv run alembic revision --autogenerate -m "describe the change"
+
+## Configuration
+
+Settings come from environment variables, or from `.env` outside Docker.
+
+| Variable            | Used by        | Description                                           |
+| ------------------- | -------------- | ----------------------------------------------------- |
+| `DATABASE_URL`      | API, Alembic   | Required. Starts with `postgresql+psycopg://`         |
+| `POSTGRES_USER`     | Docker Compose | Local database user                                   |
+| `POSTGRES_PASSWORD` | Docker Compose | Local database password; use only URL-safe characters |
+| `POSTGRES_DB`       | Docker Compose | Local database name                                   |
+
+Docker Compose has local defaults, so it also works without a `.env` file.
+Never commit `.env` or any other secret.
