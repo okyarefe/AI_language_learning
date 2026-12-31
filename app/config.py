@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     # Optional, so the API also starts without it. Only story generation needs it.
     openai_api_key: SecretStr | None = None
 
+    # Routes without login, for development only. Never turn this on in production.
+    dev_routes: bool = False
+
 
 @lru_cache
 def get_settings() -> Settings:

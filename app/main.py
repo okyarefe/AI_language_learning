@@ -9,6 +9,7 @@ from app.config import get_settings
 from app.db.session import SessionDep
 from app.errors import ApiError, ErrorCode, error_responses, register_error_handlers
 from app.schemas import ApiResponse
+from app.stories.dev_routes import router as dev_router
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +33,8 @@ class TwoTalesApi(FastAPI):
 
 app = TwoTalesApi(title="TwoTales API", responses=error_responses(ErrorCode.INTERNAL_ERROR))
 register_error_handlers(app)
+if get_settings().dev_routes:
+    app.include_router(dev_router)
 
 
 class Health(ApiResponse):

@@ -3,6 +3,8 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+from app.schemas import ApiModel
+
 
 class Language(StrEnum):
     TURKISH = "tr"
@@ -39,8 +41,11 @@ class GrammarTopic(StrEnum):
     CONDITIONALS = "Conditionals"
 
 
-class StoryRequest(BaseModel):
-    """What we ask the AI to write."""
+class StoryRequest(ApiModel):
+    """What the client sends us: the input DTO. JSON uses camelCase, such as newLanguage."""
+
+    # Our own code may also use the Python names, such as new_language.
+    model_config = ConfigDict(validate_by_name=True, validate_by_alias=True)
 
     new_language: Language  # the one the user is learning
     known_language: Language  # the one the user already knows
