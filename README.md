@@ -51,3 +51,8 @@ Settings come from environment variables, or from `.env` outside Docker.
 
 Docker Compose has local defaults, so it also works without a `.env` file.
 Never commit `.env` or any other secret.
+
+## License
+
+Public for portfolio purposes, not open source. All rights reserved; see the
+`LICENSE` file.
